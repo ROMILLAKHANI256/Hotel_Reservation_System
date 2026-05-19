@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="billView" prefHeight="423.0" prefWidth="303.0" spacing="15" style="-fx-padding: 30; -fx-background-color: #f9f9f9; -fx-border-color: #ccc; -fx-border-radius: 8;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fx.Hotel_Reservation_System.controller.BillController">
+
+    <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Guest Bill" />
+
+    <GridPane hgap="20" vgap="10">
+        <Label text="Guest Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Label fx:id="guestNameLabel" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Room Number:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <Label fx:id="roomNumberLabel" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Check-in Date:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <Label fx:id="checkInLabel" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Check-out Date:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <Label fx:id="checkOutLabel" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Number of Nights:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <Label fx:id="numNightsLabel" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <Separator />
+
+    <GridPane hgap="20" vgap="10">
+        <Label text="Room Charges:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Label fx:id="roomChargesLabel" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Taxes:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <Label fx:id="taxesLabel" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Discount:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <Label fx:id="discountLabel" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label style="-fx-font-weight: bold;" text="Total Amount:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <Label fx:id="totalAmountLabel" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <Button alignment="CENTER" onAction="#handleCloseBill" style="-fx-padding: 10 30; -fx-font-size: 14px;" text="Close" />
+
+</VBox>

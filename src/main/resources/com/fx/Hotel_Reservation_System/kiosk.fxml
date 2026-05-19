@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<?import java.net.URL?>
+<TabPane fx:id="tabPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fx.Hotel_Reservation_System.controller.KioskController">
+
+
+
+    <!-- Number of Guests -->
+    <Tab fx:id="guestsTab" closable="false" text="Guests">
+        <VBox alignment="CENTER" spacing="15" style="-fx-padding: 40;">
+            <Label style="-fx-font-size: 18px;" text="How many adults are checking in?" />
+            <Spinner fx:id="adultSpinner" initialValue="1" max="10" min="1" />
+
+            <Label style="-fx-font-size: 18px; -fx-padding: 20 0 0 0;" text="How many children are checking in?" />
+            <Spinner fx:id="childrenSpinner" initialValue="0" max="10" min="0" />
+
+            <HBox alignment="CENTER" spacing="10" style="-fx-padding: 20 0 0 0;">
+                <Button onAction="#showRulesPopup" text="Rules &amp; Regulations" />
+                <Button onAction="#goToDatesTab" text="Next" />
+            </HBox>
+        </VBox>
+    </Tab>
+
+
+    <!-- Check-in / Check-out -->
+    <Tab fx:id="datesTab" closable="false" text="Dates">
+        <VBox alignment="CENTER" spacing="15" style="-fx-padding: 40;">
+            <Label style="-fx-font-size: 18px;" text="Select Check-In and Check-Out Dates" />
+            <DatePicker fx:id="checkInDate" promptText="Check-In Date" />
+            <DatePicker fx:id="checkOutDate" promptText="Check-Out Date" />
+            <HBox alignment="CENTER" spacing="10">
+                <Button onAction="#showRulesPopup" text="Rules &amp; Regulations" />
+                <Button onAction="#goToRoomSelectionTab" text="Next" />
+            </HBox>
+        </VBox>
+    </Tab>
+
+    <!-- Room Suggestion -->
+    <Tab fx:id="roomsTab" closable="false" text="Rooms">
+        <VBox alignment="CENTER" spacing="15" style="-fx-padding: 40;">
+            <!-- Suggested Rooms Section -->
+            <Label style="-fx-font-size: 18px;" text="Suggested Room(s) Based on Your Input" />
+            <ListView fx:id="suggestedRoomList" prefHeight="120" />
+
+            <Separator />
+
+            <!-- Manual Room Selection Section -->
+            <Label style="-fx-font-size: 16px;" text="Or manually choose room(s):" />
+             <ListView fx:id="availableRoomList" prefHeight="120" />
+
+            <Label fx:id="roomValidationMessage" textFill="red" />
+
+            <!-- Navigation Buttons -->
+            <HBox alignment="CENTER" spacing="20">
+                <Button onAction="#showRulesPopup" text="Rules &amp; Regulations" />
+                <Button onAction="#validateAndGoToGuestDetailsTab" text="Next" />
+            </HBox>
+        </VBox>
+    </Tab>
+
+
+    <!-- Guest Info Form -->
+    <Tab fx:id="detailsTab" closable="false" text="Details">
+        <GridPane hgap="10" style="-fx-padding: 40;" vgap="10">
+            <!-- First Name -->
+            <Label text="First Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="firstNameField" promptText="Required" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <!-- Last Name -->
+            <Label text="Last Name:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="lastNameField" promptText="Required" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <!-- Phone -->
+            <Label text="Phone:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="phoneField" promptText="Required" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <!-- Email -->
+            <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="emailField" promptText="Optional" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+            <!-- Address -->
+            <Label text="Address:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <TextField fx:id="addressField" promptText="Optional" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+            <!-- City -->
+            <Label text="City:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <TextField fx:id="cityField" promptText="Optional" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+            <!-- Postal Code -->
+            <Label text="Postal Code:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+            <TextField fx:id="postalCodeField" promptText="Optional" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+            <!-- Country -->
+            <Label text="Country:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+            <TextField fx:id="countryField" promptText="Optional" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+            <!-- Date of Birth -->
+            <Label text="Date of Birth:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+            <DatePicker fx:id="dobPicker" promptText="Optional" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+            <!-- Special Requests -->
+            <Label text="Special Requests:" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+            <TextArea fx:id="specialRequestsArea" prefRowCount="3" promptText="Optional" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+
+            <!-- Buttons -->
+            <HBox alignment="CENTER_RIGHT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="10">
+                <Button onAction="#showRulesPopup" text="Rules &amp; Regulations" />
+                <Button onAction="#goToConfirmTab" text="Next" />
+            </HBox>
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+    </Tab>
+
+
+    <!-- Confirmation -->
+    <Tab fx:id="confirmTab" closable="false" text="Confirm">
+        <VBox alignment="CENTER" spacing="15" style="-fx-padding: 40;">
+            <Label style="-fx-font-size: 18px;" text="Please review your booking" />
+            <TextArea fx:id="bookingSummary" editable="false" prefRowCount="6" />
+            <Button onAction="#confirmBooking" style="-fx-font-size: 16px;" text="Confirm Booking" />
+        </VBox>
+    </Tab>
+
+
+
+    <!-- Final Screen -->
+    <Tab fx:id="finishTab" closable="false" text="Finish">
+        <VBox alignment="CENTER" spacing="20" style="-fx-padding: 40;">
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Thank you for your reservation!" />
+            <Label style="-fx-font-size: 16px;" text="Please visit the front desk for billing." />
+        </VBox>
+    </Tab>
+    <stylesheets>
+        <URL value="@css/kiosk.css"/>
+    </stylesheets>
+
+</TabPane>

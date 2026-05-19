@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane fx:id="tabPane" prefHeight="642.0" prefWidth="565.0" styleClass="hidden-tab-header" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fx.Hotel_Reservation_System.controller.AdminDashboardController">
+
+    <!-- Booking Tab (same as kiosk but with admin options) -->
+    <Tab fx:id="bookingTab" closable="false" text="Booking">
+        <VBox alignment="CENTER" prefHeight="921.0" prefWidth="493.0" spacing="30" style="-fx-padding: 60;">
+            <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Admin Booking Access" />
+            <Button onAction="#goToKioskBooking" style="-fx-font-size: 20px; -fx-padding: 15px 30px;" text="Go to Booking System" />
+        </VBox>
+    </Tab>
+
+    <!-- Search Guest Tab -->
+    <Tab fx:id="searchTab" closable="false" text="Search Guest">
+        <VBox spacing="10" style="-fx-padding: 20;">
+            <Label text="Search Guest by Name or Phone:" />
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <TextField fx:id="searchField" promptText="Enter name or phone" />
+                <Button onAction="#handleSearchGuest" text="Search" />
+            </HBox>
+            <TableView fx:id="searchResultTable" prefHeight="300" prefWidth="600">
+                <columns>
+                    <TableColumn fx:id="colName" text="Name" />
+                    <TableColumn fx:id="colPhone" text="Phone" />
+                    <TableColumn fx:id="colRoom" text="Room No" />
+                    <TableColumn fx:id="colCheckIn" text="Check-in" />
+                    <TableColumn fx:id="colCheckOut" text="Check-out" />
+                </columns>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Button onAction="#goToModifyBooking" text="Modify Booking" />
+                <Button onAction="#handleDeleteBooking" text="Delete Booking" />
+            </HBox>
+            <Label fx:id="searchMessageLabel" textFill="red" />
+        </VBox>
+    </Tab>
+
+
+    <!-- Check-out Guest Tab -->
+    <Tab fx:id="checkoutTab" closable="false" text="Check-out">
+        <VBox spacing="10" style="-fx-padding: 20;">
+            <Label text="Enter Phone Number to Check-out:" />
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <TextField fx:id="checkoutPhoneField" promptText="Phone number" />
+            <Button onAction="#searchCheckout" text="Search" />
+                <Button onAction="#handleCheckout" text="Check-out" />
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Discount :" />
+                <TextField fx:id="discountField" promptText="Optional" />
+            </HBox>
+
+            <!-- NEW: View Bill Button -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Button fx:id="viewBillButton" onAction="#handleViewBill" style="-fx-font-size: 14px; -fx-padding: 10px 20px;" text="View Bill" />
+            </HBox>
+
+            <Label fx:id="ErrorMessageLabel" textFill="red" />
+            <Label fx:id="checkoutMessageLabel" textFill="green" />
+            <Label fx:id="feedbackReminderLabel" style="-fx-text-fill: orange; -fx-font-weight: bold;" text="Remind guest to leave feedback using the KIOSK!" visible="false" />
+
+            <TableView fx:id="checkoutResultTable">
+                <columns>
+                    <TableColumn fx:id="colCheckoutName" text="Guest Name" />
+                    <TableColumn fx:id="colCheckoutPhone" text="Phone" />
+                    <TableColumn fx:id="colCheckoutRoom" text="Room" />
+                    <TableColumn fx:id="colCheckoutCheckIn" text="Check-In" />
+                    <TableColumn fx:id="colCheckoutCheckOut" text="Check-Out" />
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+
+    <!-- Cancel Booking Tab -->
+    <Tab fx:id="cancelTab" closable="false" text="Modify/Cancel Booking">
+        <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="856.0" prefWidth="565.0" style="-fx-padding: 20;">
+            <VBox spacing="25" style="-fx-padding: 10 20 10 20;">
+
+                <!-- Section: Booking Details -->
+                <VBox spacing="10" style="-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-padding: 15;">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Booking Details" />
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label minWidth="80" text="Adults:" />
+                        <Spinner fx:id="modAdultSpinner" initialValue="1" max="10" min="1" />
+                        <Label minWidth="80" text="Children:" />
+                        <Spinner fx:id="modChildrenSpinner" initialValue="0" max="10" min="0" />
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label minWidth="80" text="Check-in Date:" />
+                        <DatePicker fx:id="modCheckInDatePicker" />
+                        <Label minWidth="80" text="Check-out Date:" />
+                        <DatePicker fx:id="modCheckOutDatePicker" />
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label minWidth="80" text="Room Type:" />
+                        <ComboBox fx:id="modRoomTypeCombo" prefWidth="150" />
+                    </HBox>
+                </VBox>
+
+                <!-- Section: Guest Personal Information -->
+                <VBox spacing="10" style="-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-padding: 15;">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Guest Personal Information" />
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="First Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="modFirstNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Last Name:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="modLastNameField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Phone:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="modPhoneField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="modEmailField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <columnConstraints>
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                  </columnConstraints>
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+                </VBox>
+
+                <!-- Section: Additional Guest Details -->
+                <VBox spacing="10" style="-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-padding: 15;">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Additional Guest Details" />
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Address:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="modAddressField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="City:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="modCityField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Postal Code:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="modPostalCodeField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Country:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="modCountryField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                        <Label text="Date of Birth:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                        <DatePicker fx:id="modDobPicker" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <columnConstraints>
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                  </columnConstraints>
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+                </VBox>
+
+                <!-- Section: Special Requests -->
+                <VBox spacing="10" style="-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-padding: 15;">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Special Requests" />
+                    <TextArea fx:id="modSpecialRequestsArea" prefRowCount="4" />
+                </VBox>
+
+                <!-- Buttons -->
+                <HBox alignment="CENTER_RIGHT" spacing="15" style="-fx-padding: 10 0 0 0;">
+                    <Button onAction="#handleModifyBooking" text="Modify Booking" />
+                    <Button onAction="#handleCancelBooking" text="Cancel Booking" />
+                </HBox>
+
+                <Label fx:id="cancelMessageLabel" textFill="red" />
+
+            </VBox>
+        </ScrollPane>
+
+    </Tab>
+
+
+</TabPane>

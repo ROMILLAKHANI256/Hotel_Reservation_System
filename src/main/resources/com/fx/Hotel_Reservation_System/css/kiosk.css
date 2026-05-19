@@ -1,0 +1,5 @@
+.tab-pane .tab-header-area {
+    visibility: hidden;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+}

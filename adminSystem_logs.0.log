@@ -1,0 +1,38 @@
+Aug 08, 2025 6:25:21 PM com.fx.Hotel_Reservation_System.controller.KioskController validateGuestDetails
+WARNING: Guest details missing required fields: firstName='13113414', lastName='', phone=''
+Aug 08, 2025 6:32:23 PM com.fx.Hotel_Reservation_System.controller.KioskController validateGuestDetails
+WARNING: Guest details validation errors: First Name can only contain letters, spaces, or hyphens.; Last Name can only contain letters, spaces, or hyphens.; Phone number must be exactly 10 digits.; 
+Aug 08, 2025 6:44:53 PM com.fx.Hotel_Reservation_System.controller.AdminLoginController handleLogin
+INFO: Login attempt for username: admin
+Aug 08, 2025 6:44:53 PM com.fx.Hotel_Reservation_System.controller.AdminLoginController handleLogin
+WARNING: Login failed for username: admin
+Aug 08, 2025 6:45:01 PM com.fx.Hotel_Reservation_System.controller.AdminLoginController handleLogin
+INFO: Login attempt for username: admin1
+Aug 08, 2025 6:45:01 PM com.fx.Hotel_Reservation_System.controller.AdminLoginController handleLogin
+INFO: Login successful for username: admin1
+Aug 08, 2025 6:48:40 PM com.fx.Hotel_Reservation_System.controller.AdminLoginController handleLogin
+INFO: Login attempt for username: admin1
+Aug 08, 2025 6:48:40 PM com.fx.Hotel_Reservation_System.controller.AdminLoginController handleLogin
+INFO: Login successful for username: admin1
+Aug 08, 2025 7:15:48 PM com.fx.Hotel_Reservation_System.controller.KioskController validateGuestDetails
+WARNING: Guest details validation errors: Last Name can only contain letters, spaces, or hyphens.; Phone number must be exactly 10 digits.; 
+Aug 08, 2025 7:16:09 PM com.fx.Hotel_Reservation_System.controller.KioskController confirmBooking
+SEVERE: Failed to save guest: Rakesh Roshan, phone: 7075641807
+Aug 08, 2025 7:16:30 PM com.fx.Hotel_Reservation_System.controller.KioskController confirmBooking
+INFO: Guest saved successfully: Rakesh Roshan
+Aug 08, 2025 7:16:30 PM com.fx.Hotel_Reservation_System.controller.KioskController confirmBooking
+INFO: Reservation saved successfully, ID: 9
+Aug 08, 2025 7:16:30 PM com.fx.Hotel_Reservation_System.controller.KioskController confirmBooking
+INFO: Room status updated to Booked for roomID: 3
+Aug 08, 2025 7:21:05 PM com.fx.Hotel_Reservation_System.controller.KioskController validateGuestDetails
+WARNING: Guest details validation errors: Phone number must be exactly 10 digits.; 
+Aug 08, 2025 7:21:19 PM com.fx.Hotel_Reservation_System.controller.KioskController validateGuestDetails
+WARNING: Guest details validation errors: Phone number must be exactly 10 digits.; 
+Aug 08, 2025 7:21:24 PM com.fx.Hotel_Reservation_System.controller.KioskController validateGuestDetails
+WARNING: Guest details validation errors: Phone number must be exactly 10 digits.; 
+Aug 08, 2025 7:21:51 PM com.fx.Hotel_Reservation_System.controller.KioskController confirmBooking
+INFO: Guest saved successfully: Rajeev Gupta
+Aug 08, 2025 7:21:51 PM com.fx.Hotel_Reservation_System.controller.KioskController confirmBooking
+INFO: Reservation saved successfully, ID: 10
+Aug 08, 2025 7:21:51 PM com.fx.Hotel_Reservation_System.controller.KioskController confirmBooking
+INFO: Room status updated to Booked for roomID: 2
